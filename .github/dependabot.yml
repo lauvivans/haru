@@ -6,6 +6,11 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    # Version updates wait until a release is 7 days old: a compromised or
+    # broken version is usually pulled within that window. Security updates
+    # skip the cooldown, so fixes for open alerts still arrive right away.
+    cooldown:
+      default-days: 7
     labels:
       - chore
     commit-message:
@@ -24,6 +29,9 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    # Same 7-day cooldown as above.
+    cooldown:
+      default-days: 7
     labels:
       - chore
     commit-message:
